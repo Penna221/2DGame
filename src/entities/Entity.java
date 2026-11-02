@@ -7,6 +7,7 @@ import java.awt.Rectangle;
 import java.awt.geom.Ellipse2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Random;
 
 import entities.ai.AI;
@@ -174,11 +175,17 @@ public class Entity {
             default:
                 ai = new EmptyAI(this);
         }
-        if(info.animations.get("idle")!=null){
-            // System.out.println("Idle animation found for " + info.name);
-            currentAnimation = info.animations.get("idle");
+
+        Optional.ofNullable(info.animations).ifPresent(animation -> {
+            currentAnimation = animation.get("idle");
+            System.out.println("Setting animation for " + info.name + " to idle");
             currentAnimation.restart();
-        }
+        });
+        // if(info.animations.get("idle")!=null){
+        //     // System.out.println("Idle animation found for " + info.name);
+        //     currentAnimation = info.animations.get("idle");
+        //     currentAnimation.restart();
+        // }
     }
     public void giveMomentum(float angle, float amount){
         double rads = Math.toRadians(angle);

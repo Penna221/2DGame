@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Optional;
 
 import entities.bows.Bow;
 import entities.bows.Bows;
@@ -87,47 +88,73 @@ public class EntityManager {
     private EntityInfo loadEntityFile(File f){
         JSON json = new JSON(f);
         KeyValuePair c = json.parse("");
-        int id = c.findChild("id").getInteger();
-        String name = c.findChild("name").getString();
-        
-        double speed = c.findChild("speed").getFloat();
-        int health = c.findChild("health").getInteger();
-        String type = c.findChild("type").getString();
-        String tunnel = "";
-        
+        EntityInfo e = new EntityInfo();
 
-        String ai = c.findChild("ai").getString();
-        if(ai.equals("door")){
-            tunnel = c.findChild("tunnel").getString();
-        }
+        Optional.ofNullable(tryLoadEntityInfoData(c, "id")).ifPresent(data -> e.setID(data.getInteger()));
+        e.setName("UnKnown");
+        Optional.ofNullable(tryLoadEntityInfoData(c, "name")).ifPresent(data -> e.setName(data.getString()));
+        
+        
+        Optional.ofNullable(tryLoadEntityInfoData(c, "speed")).ifPresent(data -> e.setSpeed(data.getFloat()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "health")).ifPresent(data -> e.setHealth(data.getInteger()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "type")).ifPresent(data -> e.setType(data.getString()));
+        
+        Optional.ofNullable(tryLoadEntityInfoData(c, "ai")).ifPresent(data -> e.setAI(data.getString()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "tunnel")).ifPresent(data -> e.setTunnel(data.getString()));
+        
+        
         // System.out.println("SCALE IS " + scale);
-        int width = (int) (c.findChild("width").getInteger()*scale);
-        int height = (int) (c.findChild("height").getInteger()*scale);
-        boolean isLight = c.findChild("light_source").getBoolean();
-        int light_radius = c.findChild("light_radius").getInteger();
-        String color_string = c.findChild("light_color").getString();
-        Color light_color = Color.decode(color_string);
-        double light_transparency = c.findChild("light_transparency").getFloat();
-        int invisTime = c.findChild("invisTime").getInteger();
-        DataType[] imm = c.findChild("immune").getArray();
-        String[] immuneList = new String[imm.length];
-        boolean solid = c.findChild("solid").getBoolean();
-        boolean movable = c.findChild("movable").getBoolean();
-        for(int i = 0; i < imm.length; i++){
-            immuneList[i] = imm[i].getString();
-        }
+        Optional.ofNullable(tryLoadEntityInfoData(c, "width")).ifPresent(data -> e.setWidth((int)(data.getInteger()*scale)));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "height")).ifPresent(data -> e.setHeight((int)(data.getInteger()*scale)));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "light_source")).ifPresent(data -> e.setLightSource(data.getBoolean()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "light_radius")).ifPresent(data -> e.setLightRadius(data.getInteger()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "light_color")).ifPresent(data -> e.setLightColor(Color.decode(data.getString())));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "light_transparency")).ifPresent(data -> e.setLightTransparency(data.getFloat()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "invisTime")).ifPresent(data -> e.setInvisTime(data.getInteger()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "immune")).ifPresent(data -> {
+            DataType[] imm = data.getArray();
+            String[] immuneList = new String[imm.length];
+            for(int i = 0; i < imm.length; i++){
+                immuneList[i] = imm[i].getString();
+            }
+            e.setImmune(immuneList);
+        });
+        Optional.ofNullable(tryLoadEntityInfoData(c, "solid")).ifPresent(data -> e.setSolid(data.getBoolean()));
+        Optional.ofNullable(tryLoadEntityInfoData(c, "movable")).ifPresent(data -> e.setMovable(data.getBoolean()));
 
-        HashMap<String, Animation> hashMap = new HashMap<String,Animation>();
-        KeyValuePair animations = c.findChild("animations");
+        Optional.ofNullable(tryLoadEntityInfoData(c, "texture")).ifPresent(data -> {
+            BufferedImage texture = AssetStorage.images.get(data.getString());
+            e.setTexture(texture);
+        });
+        Optional.ofNullable(tryLoadEntityInfoData(c, "animations")).ifPresent(data -> {
+            HashMap<String, Animation> hashMap = new HashMap<String,Animation>();
+            KeyValuePair animations = c.findChild("animations");
+            
+            for(KeyValuePair ans: animations.getObject()){
+                String a = ans.getKey();
+                String b = ans.getString();
+                if(b==null || b.equals("")){
+                    continue;
+                }else{
+                    hashMap.put(a, Animations.animations.get(b));    
+                }
+            }
+            if(hashMap.size()==0){
+                System.out.println("No animations found for " + e.name);
+            }else{
+                e.setAnimations(hashMap);
+            }
+        });
+        return e;
         
-        for(KeyValuePair ans: animations.getObject()){
-            String a = ans.getKey();
-            String b = ans.getString();
-            hashMap.put(a, Animations.animations.get(b));    
+    }
+    private KeyValuePair tryLoadEntityInfoData(KeyValuePair source, String key){
+        try{
+            return source.findChild(key);
+        }catch(Exception e){
+            System.out.println("Error loading " + key + " from " + source.getKey());
+            return null;
         }
-        BufferedImage texture = AssetStorage.images.get(c.findChild("texture").getString());
-        return new EntityInfo(id,name,type, texture,speed,health,hashMap,ai,width,height,tunnel,isLight,light_radius,light_color,light_transparency,invisTime, immuneList,solid,movable);
-        
     }
     public Entity spawnEntity(int id,int subID, double x, double y){
         boolean solid = World.map.checkIfSolid((int)(x/Tile.tileSize), (int)(y/Tile.tileSize));
@@ -343,6 +370,9 @@ public class EntityManager {
                         if(a.source.projectileInfo.id==e.projectileInfo.id){
                             continue;
                         }
+                    }
+                    if(e.info.type==null){
+                        continue;
                     }
                     //If entity is something else than Creature -> ignore.
                     if(!e.info.type.equals("Creature")){

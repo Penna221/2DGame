@@ -5,7 +5,8 @@
     "java.project.referencedLibraries": [
         "lib\\SpriteLoader.jar",
         "c:\\Code\\GITHUB_projects\\2DGame\\lib\\json.jar",
-        "c:\\Code\\GITHUB_projects\\2DGame\\lib\\engine.jar"
+        "c:\\Code\\GITHUB_projects\\2DGame\\lib\\engine.jar",
+        "lib/EntityDataLoader.jar"
     ],
     "java.dependency.packagePresentation": "flat",
     "editor.codeActionsOnSave": [
