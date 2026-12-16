@@ -7,6 +7,7 @@ import java.util.Random;
 import entities.Entity;
 import entities.ai.PlayerAI;
 import gfx.Transition;
+import main.Window;
 import save.SavedGame;
 import sound.SoundPlayer;
 import states.GameState;
@@ -108,6 +109,9 @@ public class KeyManager implements KeyListener{
                 break;
             case KeyEvent.VK_F7:
                 SavedGame.saveGame();
+                break;
+            case KeyEvent.VK_F11:
+                Window.toggleFullscreen();
                 break;
             case KeyEvent.VK_ESCAPE:
                 if(State.getState() == State.gameState){

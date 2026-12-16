@@ -8,6 +8,7 @@ import java.awt.event.ComponentEvent;
 
 import javax.swing.JFrame;
 
+import utils.pennanen.GameInstance;
 import world.World;
 
 public class Window {
@@ -49,7 +50,7 @@ public class Window {
 
     public void refresh() {
         Insets insets = frame.getInsets();
-System.out.println("Insets - Top: " + insets.top + ", Left: " + insets.left +
+        System.out.println("Insets - Top: " + insets.top + ", Left: " + insets.left +
                    ", Bottom: " + insets.bottom + ", Right: " + insets.right);
 		frame.setTitle(title);
 		d = new Dimension(width-insets.left-insets.right,height-insets.top-insets.bottom);
@@ -66,6 +67,28 @@ System.out.println("Insets - Top: " + insets.top + ", Left: " + insets.left +
         d = new Dimension(width,height);
 		refresh();
     }
+    public static void goFullscreen(JFrame frame) {
+        frame.dispose(); // Dispose the frame to make changes
+        frame.setUndecorated(true); // Remove window decorations
+        frame.setExtendedState(JFrame.MAXIMIZED_BOTH); // Maximize the window
+        frame.setVisible(true); // Make the frame visible again
+        frame.requestFocus();
+    }
+    public static void exitFullscreen(JFrame frame) {
+        frame.dispose(); // Dispose the frame to make changes
+        frame.setUndecorated(false); // Restore window decorations
+        frame.setExtendedState(JFrame.NORMAL); // Restore the window to normal state
+        frame.setVisible(true); // Make the frame visible againa
+        frame.requestFocus();
+    }
+    public static void toggleFullscreen() {
+        if (GameInstance.window.frame.isUndecorated()) {
+            exitFullscreen(GameInstance.window.frame);
+        } else {
+            goFullscreen(GameInstance.window.frame);
+        }
+    }
+
     public Canvas getCanvas(){return canvas;}
     public int getWidth(){return (int)d.getWidth();}
     public int getHeight(){return (int)d.getHeight();}
