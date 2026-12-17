@@ -119,10 +119,10 @@ public class KeyManager implements KeyListener{
                     //If there is NOT a container, you are playing and need to get paused.
                     if(PauseMenu.currentContainer==null){
                         PauseMenu.setContainer(PauseMenu.containers.get("basic"));
-                        GameState.paused = true;
+                        State.paused = true;
                     }else{
                         PauseMenu.setContainer(null);
-                        GameState.paused = false;
+                        State.paused = false;
                     }
                 }else if(State.getState()==State.inventoryState){
                     State.setState(State.gameState, true);

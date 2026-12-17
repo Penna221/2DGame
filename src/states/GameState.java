@@ -8,12 +8,10 @@ import entities.ai.PlayerAI;
 import entities.player.Inventory;
 import save.SavedGame;
 import ui.Container;
-import ui.PauseMenu;
 import world.World;
 
 public class GameState extends State{
     public static World world;
-    public static boolean paused = false;
     private static boolean alreadyInitialized = false;
     @Override
     public void update() {
@@ -21,10 +19,6 @@ public class GameState extends State{
         if(running){
             if(!paused){
                 world.update();
-            }else{
-                if(PauseMenu.currentContainer!=null){
-                    PauseMenu.currentContainer.update();
-                }
             }
             
         }else{
@@ -40,12 +34,6 @@ public class GameState extends State{
         g.setColor(Color.white);
         g.setFont(new Font("Serif",Font.BOLD,25));
         g.drawString("Game", 25, 50);
-        
-        if(paused){
-            if(PauseMenu.currentContainer!=null){
-                PauseMenu.currentContainer.render(g);
-            }
-        }
         
         if(transition !=null){
             transition.render(g);

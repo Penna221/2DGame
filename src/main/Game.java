@@ -338,6 +338,7 @@ public class Game extends Engine{
         if(!loading){
             if(State.getState()!=null){
                 State.getState().update();
+                State.updateUI();
             }
         }
     }
@@ -350,6 +351,7 @@ public class Game extends Engine{
 
         if(State.getState()!=null){
             State.getState().render(g);
+            State.renderUI(g);
         }
         if(loading){
             g.setColor(Color.black);

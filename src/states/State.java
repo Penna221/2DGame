@@ -18,6 +18,7 @@ public abstract class State {
     public static State deadState;
     protected static boolean running = true;
     public static Transition transition;
+    public static boolean paused;
     public static void createStates() throws Exception{
         transition = new Transition(2500);
         transition.getRandomImage();
@@ -87,6 +88,21 @@ public abstract class State {
             }
         };
         transition.start();
+    }
+    public static void updateUI(){
+        if(paused){
+            if(PauseMenu.currentContainer!=null){
+                    PauseMenu.currentContainer.update();
+            }
+        }
+    }
+    public static void renderUI(Graphics g){
+        if(paused){
+            System.out.println("Rendering UI");
+            if(PauseMenu.currentContainer!=null){
+                PauseMenu.currentContainer.render(g);
+            }
+        }
     }
     public static State getState(){return currentState;}
     public abstract void update();
