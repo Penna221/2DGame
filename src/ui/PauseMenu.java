@@ -258,6 +258,15 @@ public class PauseMenu {
         };
         ClickButton settingsButton = new ClickButton(60, bottomRow-gear.getHeight()/2, gear);
         settingsButton.setTask(t3);
+
+        ToggleButton toggleFullscreen = new ToggleButton(60, bottomRow-gear.getHeight()/2,new Text("Fullscreen",0,0,0,false,false,Game.mediumFont));
+        toggleFullscreen.setTask(new Task(){
+            public void perform(){
+                toggleFullscreen.toggled = !toggleFullscreen.toggled;
+                
+                GameInstance.window.toggleFullscreen();
+            }
+        });
         container.setHeader(title);
         container.addElement(newGameButton);
         container.addElement(loadGameButton);
@@ -267,6 +276,7 @@ public class PauseMenu {
         container.spaceOutVertically(35);
 
         container.addElement(settingsButton);
+        container.addElement(toggleFullscreen);
         return container;
     }
     public static Container generateTradeContainer(Entity item,int amount, String question, ArrayList<ClickButton> buttons){
