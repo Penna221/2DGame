@@ -7,12 +7,12 @@ import java.util.Random;
 import entities.Entity;
 import entities.ai.PlayerAI;
 import gfx.Transition;
-import main.Window;
 import save.SavedGame;
 import sound.SoundPlayer;
 import states.GameState;
 import states.State;
 import ui.PauseMenu;
+import utils.pennanen.GameInstance;
 import world.World;
 
 public class KeyManager implements KeyListener{
@@ -111,7 +111,7 @@ public class KeyManager implements KeyListener{
                 SavedGame.saveGame();
                 break;
             case KeyEvent.VK_F11:
-                Window.toggleFullscreen();
+                GameInstance.window.toggleFullscreen();
                 break;
             case KeyEvent.VK_ESCAPE:
                 if(State.getState() == State.gameState){
