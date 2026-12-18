@@ -19,6 +19,9 @@ public class MouseManager implements MouseListener, MouseMotionListener, MouseWh
         if(State.currentState==State.inventoryState){
             
         }
+        if(PauseMenu.currentContainer!=null){
+            PauseMenu.currentContainer.sendPress();
+        }
     }
 
     @Override

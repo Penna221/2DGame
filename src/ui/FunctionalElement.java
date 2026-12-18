@@ -85,6 +85,9 @@ public abstract class FunctionalElement extends UIElement{
         return false;
     }
     public void press(){
+        if(this.getClass().getSimpleName().equals("ClickButton")||this.getClass().getSimpleName().equals("ToggleButton")){
+            return;
+        }
         if(focused){
             if(task!=null){
                 task.perform();

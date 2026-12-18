@@ -16,6 +16,7 @@ import gfx.AssetStorage;
 public class SoundPlayer {
     private static ArrayList<Clip> audioClips = new ArrayList<Clip>();
     public static float musicVolume = 0.2f;
+    public static float soundVolume = 1.0f;
     public static Clip loopSound(String name) {
         File audioFile = AssetStorage.sounds.get(name);
         if (audioFile == null) {
@@ -64,6 +65,8 @@ public class SoundPlayer {
             audioClip.open(audioStream);
             if(music){
                 setVolume(audioClip, musicVolume);
+            } else {
+                setVolume(audioClip, soundVolume);
             }
 
             // Start the clip

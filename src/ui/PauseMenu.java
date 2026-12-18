@@ -21,6 +21,7 @@ import loot.Market;
 import loot.MarketItem;
 import main.Game;
 import save.SavedGame;
+import sound.SoundPlayer;
 import states.GameState;
 import states.State;
 import utils.pennanen.GameInstance;
@@ -60,10 +61,27 @@ public class PauseMenu {
                 GameInstance.window.toggleFullscreen();
             }
         });
-
         c.addElement(toggleFullscreen);
 
+        SliderSelector sliderVolume = new SliderSelector(10, 10,new Text("Sound",0,0,0,false,false,Game.mediumFont), SoundPlayer.soundVolume);
+        sliderVolume.setTask(new Task(){
+            public void perform(){
+                sliderVolume.updateValue(Game.mm.mouseX);
+                SoundPlayer.soundVolume = sliderVolume.getValue();
+            }
+        });
+        c.addElement(sliderVolume);
 
+        SliderSelector sliderMusic = new SliderSelector(10, 10,new Text("Music",0,0,0,false,false,Game.mediumFont), SoundPlayer.musicVolume);
+        sliderMusic.setTask(new Task(){
+            public void perform(){
+                sliderMusic.updateValue(Game.mm.mouseX);
+                SoundPlayer.musicVolume = sliderMusic.getValue();
+            }
+        });
+        c.addElement(sliderMusic);
+
+        
         Task t1 = new Task(){
             public void perform(){
                 State.setState(State.menuState,true);
