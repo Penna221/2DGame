@@ -260,6 +260,8 @@ public class PauseMenu {
         settingsButton.setTask(t3);
 
         ToggleButton toggleFullscreen = new ToggleButton(60, bottomRow-gear.getHeight()/2,new Text("Fullscreen",0,0,0,false,false,Game.mediumFont));
+        boolean isFullscreen = GameInstance.window.frame.isUndecorated();
+        toggleFullscreen.toggled = isFullscreen;
         toggleFullscreen.setTask(new Task(){
             public void perform(){
                 toggleFullscreen.toggled = !toggleFullscreen.toggled;
