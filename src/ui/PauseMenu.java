@@ -36,7 +36,46 @@ public class PauseMenu {
         containers.put("main", createMenuStateContainer());
         containers.put("dead",createDeadPauseMenu());
         containers.put("newgame",createNewGamePauseMenu());
+        containers.put("settings", createSettingsContainer());
         
+    }
+    public static Container createSettingsContainer(){
+        int w = GameInstance.window.width/2;
+        int h = (int)(GameInstance.window.height*0.75);
+        int x = GameInstance.window.width /2 - w/2;
+        int y = GameInstance.window.height /2 - h/3;
+
+        Container c = new Container(x,y,w,h);
+        c.fillBg = true;
+        Text title = new Text("Settings", 0, 0, 0, true,false,Game.mediumFont);
+        c.setHeader(title);
+
+        ToggleButton toggleFullscreen = new ToggleButton(0,0,new Text("Fullscreen",0,0,0,false,false,Game.mediumFont));
+        boolean isFullscreen = GameInstance.window.frame.isUndecorated();
+        toggleFullscreen.toggled = isFullscreen;
+        toggleFullscreen.setTask(new Task(){
+            public void perform(){
+                toggleFullscreen.toggled = !toggleFullscreen.toggled;
+                
+                GameInstance.window.toggleFullscreen();
+            }
+        });
+
+        c.addElement(toggleFullscreen);
+
+
+        Task t1 = new Task(){
+            public void perform(){
+                State.setState(State.menuState,true);
+                Transition.canContinue2 = true;
+                Transition.canFinish = true;
+            }
+        };
+        ClickButton backButton = new ClickButton(0, 0, new Text("Back",0,0,0,false,false,Game.mediumFont));
+        backButton.setTask(t1);
+        c.addElement(backButton);
+
+        return c;
     }
     public static Container generateSavedGamesContainer(){
         int w = GameInstance.window.width/2;
@@ -259,16 +298,6 @@ public class PauseMenu {
         ClickButton settingsButton = new ClickButton(60, bottomRow-gear.getHeight()/2, gear);
         settingsButton.setTask(t3);
 
-        ToggleButton toggleFullscreen = new ToggleButton(60, bottomRow-gear.getHeight()/2,new Text("Fullscreen",0,0,0,false,false,Game.mediumFont));
-        boolean isFullscreen = GameInstance.window.frame.isUndecorated();
-        toggleFullscreen.toggled = isFullscreen;
-        toggleFullscreen.setTask(new Task(){
-            public void perform(){
-                toggleFullscreen.toggled = !toggleFullscreen.toggled;
-                
-                GameInstance.window.toggleFullscreen();
-            }
-        });
         container.setHeader(title);
         container.addElement(newGameButton);
         container.addElement(loadGameButton);
@@ -278,7 +307,6 @@ public class PauseMenu {
         container.spaceOutVertically(35);
 
         container.addElement(settingsButton);
-        container.addElement(toggleFullscreen);
         return container;
     }
     public static Container generateTradeContainer(Entity item,int amount, String question, ArrayList<ClickButton> buttons){

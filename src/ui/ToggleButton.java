@@ -5,6 +5,7 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
 import gfx.AssetStorage;
+import utils.pennanen.GameInstance;
 public class ToggleButton extends FunctionalElement{
     private BufferedImage texture;
     public boolean toggled = false;
@@ -31,7 +32,7 @@ public class ToggleButton extends FunctionalElement{
     }
     @Override
     public void updateAdditional() {
-        
+        toggled = GameInstance.window.frame.isUndecorated();
     }
     
     @Override
