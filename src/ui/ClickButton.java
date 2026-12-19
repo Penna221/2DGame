@@ -16,6 +16,7 @@ public class ClickButton extends FunctionalElement{
     public Card card;
     public ClickButton(int x, int y, Text t) {
         super(x, y);
+        // texture =t.textImage;
         texture = UIFactory.generateBorder(t.textImage, UIFactory.buttonData.borderThickness);
         bounds = new Rectangle(x,y,texture.getWidth(),texture.getHeight());
     }

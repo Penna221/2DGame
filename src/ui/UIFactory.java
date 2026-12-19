@@ -149,14 +149,28 @@ public class UIFactory {
         if(f==null){
             f = Game.mediumFont;
         }
-        int height = f.getSize();
+        if(text == null){
+            text = "";
+        }
+        if(maxWidth < 1){
+            maxWidth = 1;
+        }
+
+        BufferedImage metricsImage = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D metricsGraphics = metricsImage.createGraphics();
+        metricsGraphics.setFont(f);
+        FontMetrics metrics = metricsGraphics.getFontMetrics();
+        int height = metrics.getHeight();
+        int baseline = metrics.getAscent();
+        metricsGraphics.dispose();
+
         int width = getStringWidth(f, text);
         if(width <= maxWidth){
-            BufferedImage img = new BufferedImage(width,height,BufferedImage.TYPE_INT_ARGB);
+            BufferedImage img = new BufferedImage(width,(height/2)+2,BufferedImage.TYPE_INT_ARGB);
             Graphics g = img.createGraphics();
             g.setFont(f);
             g.setColor(textData.fgColor);
-            g.drawString(text, 0, f.getSize()-10);
+            g.drawString(text, 0, height/2);
             return img;
         
         }else{

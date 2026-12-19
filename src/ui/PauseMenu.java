@@ -296,13 +296,13 @@ public class PauseMenu {
                 State.setState(State.loadState, false);
             }
         };
-        ClickButton newGameButton = new ClickButton(100, 200, new Text("New",0,0,0,false,false,Game.smallFont));
+        ClickButton newGameButton = new ClickButton(100, 200, new Text("New",0,0,0,false,false,Game.largeFont));
         newGameButton.setTask(t);
-        ClickButton loadGameButton = new ClickButton(100, 320,new Text("Load",0,0,0,false,false,Game.smallFont));
+        ClickButton loadGameButton = new ClickButton(100, 320,new Text("Load",0,0,0,false,false,Game.largeFont));
         loadGameButton.setTask(load);
         
         Task t2 = new Task(){public void perform(){System.exit(0);}};
-        ClickButton exitButton = new ClickButton(100, 440, new Text("Exit",0,0,0,false,false,Game.smallFont));
+        ClickButton exitButton = new ClickButton(100, 440, new Text("Exit",0,0,0,false,false,Game.largeFont));
         exitButton.setTask(t2);
         int bottomRow = GameInstance.window.height-100;
         BufferedImage gear = AssetStorage.images.get("gear");
@@ -320,11 +320,11 @@ public class PauseMenu {
         container.addElement(newGameButton);
         container.addElement(loadGameButton);
         container.addElement(exitButton);
+        container.addElement(settingsButton);
 
         container.centerElements();
         container.spaceOutVertically(35);
 
-        container.addElement(settingsButton);
         return container;
     }
     public static Container generateTradeContainer(Entity item,int amount, String question, ArrayList<ClickButton> buttons){
